@@ -1,0 +1,32 @@
+
+# Credit Filter
+
+A filter to apply to `credit`-type accounts
+
+*This model accepts additional fields of type array.*
+
+## Structure
+
+`CreditFilter`
+
+## Fields
+
+| Name | Type | Tags | Description | Getter | Setter |
+|  --- | --- | --- | --- | --- | --- |
+| `accountSubtypes` | [`string(AccountSubtype)[]`](../../doc/models/account-subtype.md) | Required | An array of account subtypes to display in Link. If not specified, all account subtypes will be shown. For a full list of valid types and subtypes, see the [Account schema](https://plaid.com/docs/api/accounts#accounts-schema). | getAccountSubtypes(): array | setAccountSubtypes(array accountSubtypes): void |
+| `additionalProperties` | `array<string, array>` | Optional | - | findAdditionalProperty(string key): array | additionalProperty(string key, array value): void |
+
+## Example (as JSON)
+
+```json
+{
+  "account_subtypes": [
+    "home equity"
+  ],
+  "exampleAdditionalProperty": {
+    "key1": "val1",
+    "key2": "val2"
+  }
+}
+```
+
